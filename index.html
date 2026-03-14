@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Derivative Calculator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Roboto+Mono&display=swap" rel="stylesheet">
+
+<style>
+
+/* Black background */
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  font-family:'Fira Code', monospace;
+  color:white;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Floating math symbols */
+.symbol{
+  position:absolute;
+  font-size:40px;
+  color:rgba(255,255,255,0.1);
+  animation:float 20s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* calculator container */
+.container{
+  position:relative;
+  background:#111;
+  padding:35px;
+  width:480px;
+  border-radius:12px;
+  box-shadow:0 0 20px rgba(0,150,255,0.6);
+  text-align:center;
+  z-index:2;
+}
+
+h2{
+  margin-top:0;
+  color:#00c3ff;
+  font-family:'Roboto Mono', monospace;
+}
+
+/* inputs */
+input,select,button{
+  width:90%;
+  padding:12px;
+  margin:10px;
+  border-radius:8px;
+  border:none;
+  font-size:16px;
+  font-family:'Fira Code', monospace;
+}
+
+input,select{
+  background:#222;
+  color:white;
+  border:1px solid #444;
+}
+
+button{
+  background:#00c3ff;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#00a6d6;
+}
+
+/* result box */
+.result{
+  margin-top:15px;
+  background:#1a1a1a;
+  padding:12px;
+  border-radius:8px;
+  text-align:left;
+  border:1px solid #333;
+}
+
+.helper{
+  font-size:13px;
+  color:#bbb;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating math symbols -->
+<div class="symbol" style="left:10%">∫</div>
+<div class="symbol" style="left:20%">π</div>
+<div class="symbol" style="left:30%">√</div>
+<div class="symbol" style="left:40%">∑</div>
+<div class="symbol" style="left:50%">∂</div>
+<div class="symbol" style="left:60%">x²</div>
+<div class="symbol" style="left:70%">y²</div>
+<div class="symbol" style="left:80%">z³</div>
+
+<div class="container">
+
+<h2>Derivative Calculator</h2>
+
+<input type="text" id="functionInput"
+placeholder="Example: sin(x)+cos(x^2)+tan(z)">
+
+<select id="variable">
+<option value="x">Differentiate with respect to x</option>
+<option value="y">Differentiate with respect to y</option>
+<option value="z">Differentiate with respect to z</option>
+</select>
+
+<button onclick="calculate()">Calculate Derivatives</button>
+
+<div class="result">
+<p><b>1st Derivative:</b> <span id="d1"></span></p>
+<p><b>2nd Derivative:</b> <span id="d2"></span></p>
+<p><b>3rd Derivative:</b> <span id="d3"></span></p>
+</div>
+
+<div class="helper">
+Supported trig: sin(x), cos(x), tan(x), sec(x), csc(x), cot(x)
+</div>
+
+</div>
+
+<script>
+function calculate(){
+
+let func=document.getElementById("functionInput").value;
+let variable=document.getElementById("variable").value;
+
+try{
+
+let d1=math.derivative(func,variable).toString();
+let d2=math.derivative(d1,variable).toString();
+let d3=math.derivative(d2,variable).toString();
+
+document.getElementById("d1").innerText=d1;
+document.getElementById("d2").innerText=d2;
+document.getElementById("d3").innerText=d3;
+
+}
+
+catch(e){
+alert("Invalid function. Example: sin(x)+cos(x^2)");
+}
+
+}
+</script>
+
+</body>
+</html>
